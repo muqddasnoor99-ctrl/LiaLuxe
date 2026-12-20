@@ -79,6 +79,7 @@ namespace LiaLuxe.Controllers
             return View(products);
         }
 
+
         public IActionResult ProductDetails(int id)
         {
             var product = _context.Products
@@ -96,8 +97,15 @@ namespace LiaLuxe.Controllers
             ViewBag.Description = product.Description;
             ViewBag.StockQuantity = product.StockQuantity;
 
+            // Load customer reviews for this product
+            ViewBag.Reviews = _context.Reviews
+                .Where(r => r.ProductId == id)
+                .OrderByDescending(r => r.ReviewDate)
+                .ToList();
+
             return View();
         }
+
 
         [HttpPost]
         [Authorize]

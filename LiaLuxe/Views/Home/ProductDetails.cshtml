@@ -1,11 +1,17 @@
-﻿@{
+﻿@using LiaLuxe.Models
+
+@{
     Layout = null;
+
     string name = ViewBag.Name ?? "LIA LUXE Product";
     string price = Convert.ToString(ViewBag.Price ?? 0);
     string image = ViewBag.Image ?? "/image/pic2.jpeg";
     string description = ViewBag.Description ?? "Discover elegance in every detail.";
     int id = ViewBag.Id ?? 0;
     int stock = ViewBag.StockQuantity ?? 0;
+
+    var reviews = ViewBag.Reviews as List<Review> ?? new List<Review>();
+    double averageRating = reviews.Any() ? reviews.Average(r => r.Rating) : 0;
 }
 
 <!DOCTYPE html>
@@ -28,6 +34,7 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                flex-wrap: wrap;
             }
 
             .logo {
@@ -39,11 +46,12 @@
             header a {
                 color: #333;
                 text-decoration: none;
+                margin: 0 8px;
             }
 
             .product {
                 max-width: 1000px;
-                margin: 60px auto;
+                margin: 50px auto;
                 padding: 35px;
                 background: white;
                 display: flex;
@@ -64,9 +72,8 @@
                 min-width: 230px;
             }
 
-            h1 {
+            h1, h2 {
                 color: #a88645;
-                font-size: 32px;
             }
 
             .price {
@@ -79,15 +86,54 @@
                 background: #bd9b58;
                 color: white;
                 border: none;
-                padding: 15px 35px;
+                padding: 13px 30px;
                 font-size: 16px;
                 cursor: pointer;
             }
+
+                button:disabled {
+                    background: gray;
+                    cursor: not-allowed;
+                }
 
             .back {
                 display: inline-block;
                 margin-top: 20px;
                 color: #98763b;
+            }
+
+            .reviews {
+                max-width: 1000px;
+                margin: 30px auto;
+                padding: 35px;
+                background: white;
+            }
+
+            .review-form textarea {
+                width: 100%;
+                max-width: 500px;
+                padding: 12px;
+                box-sizing: border-box;
+            }
+
+            .review-form select {
+                padding: 10px;
+                margin: 10px 0;
+            }
+
+            .review-item {
+                border-bottom: 1px solid #ddd;
+                padding: 15px 0;
+            }
+
+            .stars {
+                color: #bd9b58;
+                font-size: 22px;
+            }
+
+            .message {
+                color: green;
+                font-weight: bold;
             }
     </style>
 </head>
@@ -110,11 +156,13 @@
         <img src="@image" alt="@name" />
 
         <div class="details">
+
             <h1>@name</h1>
 
             <p>@description</p>
 
             <p class="price">PKR @price</p>
+
             @if (stock > 0)
             {
                 <p style="color:green;font-weight:bold;">
@@ -140,9 +188,7 @@
             }
             else
             {
-                <button disabled style="background:gray;cursor:not-allowed;">
-                    Out of Stock
-                </button>
+                <button disabled>Out of Stock</button>
             }
 
             <br />
@@ -150,9 +196,97 @@
             <a class="back" href="/Home/Collections">
                 ← Back to Collections
             </a>
+
         </div>
+    </div>
+
+    <div class="reviews">
+
+        <h2>Customer Ratings & Reviews</h2>
+
+        @if (reviews.Any())
+        {
+            <p>
+                <span class="stars">★ @averageRating.ToString("0.0") / 5</span>
+                (@reviews.Count customer reviews)
+            </p>
+        }
+        else
+        {
+            <p>No reviews yet. Be the first to review this product!</p>
+        }
+
+        @if (TempData["ReviewMessage"] != null)
+        {
+            <p class="message">@TempData["ReviewMessage"]</p>
+        }
+
+        <h2>Write Your Review</h2>
+
+        <form class="review-form" method="post" action="/Home/AddReview">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="productId" value="@id" />
+
+            <label><b>Select Rating:</b></label>
+            <br />
+
+            <select name="rating" required>
+                <option value="">Choose Stars</option>
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★ - Very Good</option>
+                <option value="3">★★★ - Good</option>
+                <option value="2">★★ - Fair</option>
+                <option value="1">★ - Poor</option>
+            </select>
+
+            <br /><br />
+
+            <label><b>Your Comment:</b></label>
+            <br />
+
+            <textarea name="comment"
+                      rows="4"
+                      required
+                      placeholder="Write your experience about this product..."></textarea>
+
+            <br /><br />
+
+            <button type="submit">Submit Review</button>
+
+        </form>
+
+        <h2>Customer Reviews</h2>
+
+        @foreach (var review in reviews)
+        {
+            <div class="review-item">
+
+                <b>@review.CustomerName</b>
+
+                <div class="stars">
+                    @for (int i = 0; i < review.Rating; i++)
+                    {
+                        <span>★</span>
+                    }
+                    @for (int i = review.Rating; i < 5; i++)
+                    {
+                        <span style="color:#ddd;">★</span>
+                    }
+                </div>
+
+                <p>@review.Comment</p>
+
+                <small>
+                    @review.ReviewDate.ToString("dd MMM yyyy")
+                </small>
+
+            </div>
+        }
 
     </div>
+
     <script>
             let cart = JSON.parse(localStorage.getItem("liaLuxeCart")) || [];
 
@@ -160,32 +294,37 @@
                 let total = cart.reduce((sum, item) => sum + item.quantity, 0);
                 document.getElementById("cartCount").innerText = total;
             }
-            document.getElementById("addToCartBtn").addEventListener("click", function () {
 
-                let id = Number(this.dataset.id);
-                let name = this.dataset.name;
-                let price = Number(this.dataset.price);
-                let image = this.dataset.image;
+            let addButton = document.getElementById("addToCartBtn");
 
-                let existing = cart.find(item => item.id === id);
+            if (addButton) {
+                addButton.addEventListener("click", function () {
 
-                if (existing) {
-                    existing.quantity++;
-                } else {
-                    cart.push({
-                        id: id,
-                        name: name,
-                        price: price,
-                        image: image,
-                        quantity: 1
-                    });
-                }
+                    let id = Number(this.dataset.id);
+                    let name = this.dataset.name;
+                    let price = Number(this.dataset.price);
+                    let image = this.dataset.image;
 
-                localStorage.setItem("liaLuxeCart", JSON.stringify(cart));
-                updateCartCount();
+                    let existing = cart.find(item => item.id === id);
 
-                alert(name + " added to your cart!");
-            });
+                    if (existing) {
+                        existing.quantity++;
+                    } else {
+                        cart.push({
+                            id: id,
+                            name: name,
+                            price: price,
+                            image: image,
+                            quantity: 1
+                        });
+                    }
+
+                    localStorage.setItem("liaLuxeCart", JSON.stringify(cart));
+                    updateCartCount();
+
+                    alert(name + " added to your cart!");
+                });
+            }
 
             updateCartCount();
     </script>
