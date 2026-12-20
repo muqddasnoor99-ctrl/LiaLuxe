@@ -1,0 +1,177 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LIA LUXE - Fashion House</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f4ec;
+            color: #30291f;
+        }
+
+        nav {
+            height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            background: #fffdf9;
+            border-bottom: 1px solid #e8ddca;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #a47c42;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #403629;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .hero {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 55px 8%;
+            gap: 50px;
+        }
+
+        .content {
+            flex: 1;
+        }
+
+        .content h3 {
+            color: #a47c42;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .content h1 {
+            font-size: 65px;
+            color: #a47c42;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+        }
+
+        .content h2 {
+            font-size: 25px;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .content p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            color: #655b4e;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #a47c42;
+            color: white;
+            padding: 17px 35px;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .photo {
+            flex: 1;
+            text-align: center;
+        }
+
+        .photo img {
+            width: 100%;
+            max-width: 480px;
+            height: 590px;
+            object-fit: cover;
+            border: 8px solid white;
+            box-shadow: 0 10px 30px #00000020;
+        }
+
+        @@media (max-width: 750px) {
+            nav {
+                padding: 15px 5%;
+                height: auto;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 6%;
+            }
+
+            .content h1 {
+                font-size: 42px;
+            }
+
+            .photo img {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">LIA LUXE</div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="content">
+            <h3>WELCOME TO</h3>
+
+            <h1>LIA LUXE</h1>
+
+            <h2>FASHION HOUSE</h2>
+
+            <p>
+                Discover Your Style. Define Your Story.
+                Explore elegant fashion and find your perfect look.
+            </p>
+
+            <a class="btn" href="/Home/Collections">
+                EXPLORE COLLECTION
+            </a>
+            <br><br>
+
+            <a class="btn" href="/Account/Login">
+                LOGIN
+            </a>
+
+            <a class="btn" href="/Account/Register"
+               style="margin-left: 12px;">
+                CREATE ACCOUNT
+            </a>
+        </div>
+
+        <div class="photo">
+            <img src="/image/dress20.jpeg" alt="LIA LUXE Fashion">
+        </div>
+
+    </section>
+
+</body>
+</html>

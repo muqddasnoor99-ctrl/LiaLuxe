@@ -1,0 +1,130 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LIA LUXE - Collections</title>
+
+    <style>
+            body {
+                margin: 0;
+                font-family: Arial;
+                background: #f8f4ed;
+                color: #333;
+            }
+
+            header {
+                background: #fff;
+                padding: 22px;
+                text-align: center;
+                border-bottom: 1px solid #d6bd8a;
+            }
+
+                header h1 {
+                    color: #b08d48;
+                    letter-spacing: 5px;
+                }
+
+            .container {
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .cards {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 25px;
+                max-width: 1100px;
+                margin: auto;
+            }
+
+            .card {
+                background: white;
+                width: 250px;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 3px 12px #ddd;
+            }
+
+                .card h2 {
+                    color: #b08d48;
+                }
+
+                .card a {
+                    display: inline-block;
+                    background: #b08d48;
+                    color: white;
+                    padding: 10px 22px;
+                    text-decoration: none;
+                    border-radius: 5px;
+                }
+
+                    .card a:hover {
+                        background: #927035;
+                    }
+
+            .back {
+                display: inline-block;
+                margin-top: 35px;
+                color: #9b7839;
+            }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>LIA LUXE</h1>
+        <p>FASHION HOUSE</p>
+    </header>
+
+    <div class="container">
+
+        <h1>OUR COLLECTIONS</h1>
+        <p>Discover your favourite style.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>Clothing</h2>
+                <p>Explore elegant fashion outfits.</p>
+                <a href="/Home/Products?category=Clothing">Explore</a>
+            </div>
+
+            <div class="card">
+                <h2>Jewellery</h2>
+                <p>Discover beautiful jewellery.</p>
+                <a href="/Home/Products?category=Jewellery">Explore</a>
+            </div>
+
+            <div class="card">
+                <h2>Bags</h2>
+                <p>Find your favourite bags.</p>
+                <a href="/Home/Products?category=Bags">Explore</a>
+            </div>
+
+            <div class="card">
+                <h2>Shoes</h2>
+                <p>Discover stylish footwear.</p>
+                <a href="/Home/Products?category=Shoes">Explore</a>
+            </div>
+
+            <div class="card">
+                <h2>Accessories</h2>
+                <p>Complete your style with accessories.</p>
+                <a href="/Home/Products?category=Accessories">Explore</a>
+            </div>
+
+        </div>
+
+        <a class="back" href="/Home/Welcome">← Back to Home</a>
+
+    </div>
+
+</body>
+</html>
+```

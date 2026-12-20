@@ -1,0 +1,157 @@
+﻿@model LiaLuxe.Models.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "_Layout";
+}
+
+<style>
+    .account-page {
+        min-height: 70vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 15px;
+        background: #fffaf0;
+    }
+
+    .account-card {
+        width: 100%;
+        max-width: 460px;
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 8px 28px rgba(48,39,31,.12);
+    }
+
+        .account-card h1 {
+            color: #30271f;
+            text-align: center;
+        }
+
+        .account-card p {
+            text-align: center;
+            color: #75695e;
+            margin-bottom: 20px;
+        }
+
+        .account-card label {
+            display: block;
+            margin: 12px 0 6px;
+            color: #30271f;
+            font-weight: 600;
+        }
+
+        .account-card input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c9b5;
+            border-radius: 8px;
+        }
+
+    .password-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+        .password-wrap input {
+            padding-right: 48px;
+        }
+
+        .password-wrap button {
+            position: absolute;
+            right: 5px;
+            width: auto;
+            margin: 0;
+            padding: 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+    .account-card .submit-btn {
+        width: 100%;
+        margin-top: 22px;
+        padding: 13px;
+        border: 0;
+        border-radius: 25px;
+        background: #30271f;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .validation {
+        color: #b00020;
+    }
+
+    .account-card a {
+        color: #8a6a32;
+    }
+</style>
+
+<div class="account-page">
+    <div class="account-card">
+
+        <h1>Create Account</h1>
+        <p>Join LiaLuxe</p>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" />
+            <span asp-validation-for="FullName" class="validation"></span>
+
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="validation"></span>
+
+            <label asp-for="Password"></label>
+            <div class="password-wrap">
+                <input asp-for="Password" id="registerPassword" />
+                <button type="button" onclick="togglePassword('registerPassword', this)">👁️</button>
+            </div>
+            <span asp-validation-for="Password" class="validation"></span>
+
+            <label asp-for="ConfirmPassword"></label>
+            <div class="password-wrap">
+                <input asp-for="ConfirmPassword" id="confirmPassword" />
+                <button type="button" onclick="togglePassword('confirmPassword', this)">👁️</button>
+            </div>
+            <span asp-validation-for="ConfirmPassword" class="validation"></span>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+
+        </form>
+
+        <p style="margin-top:20px;">
+            Already have an account?
+            <a asp-controller="Account" asp-action="Login">Login</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+    function togglePassword(id, button) {
+        const field = document.getElementById(id);
+
+        if (field.type === "password") {
+            field.type = "text";
+            button.innerHTML = "🙈";
+        } else {
+            field.type = "password";
+            button.innerHTML = "👁️";
+        }
+    }
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

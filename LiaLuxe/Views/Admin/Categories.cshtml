@@ -1,0 +1,172 @@
+﻿@model IEnumerable<LiaLuxe.Models.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<style>
+    .category-page {
+        padding: 40px 25px;
+        background: #faf7f1;
+        min-height: 75vh;
+    }
+
+    .category-container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .category-heading {
+        background: #30251d;
+        color: #f0d28b;
+        padding: 28px;
+        border-radius: 14px;
+        margin-bottom: 25px;
+    }
+
+        .category-heading h2 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .category-heading p {
+            margin: 0;
+            color: #eee0c8;
+        }
+
+    .add-category {
+        display: inline-block;
+        background: #d9b66f;
+        color: #30251d;
+        padding: 12px 22px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+        .add-category:hover {
+            background: #c69d4e;
+            color: #30251d;
+        }
+
+    .category-table-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        overflow-x: auto;
+    }
+
+    .category-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .category-table th {
+            background: #30251d;
+            color: #f0d28b;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .category-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee5d8;
+            color: #40352c;
+        }
+
+        .category-table tr:hover {
+            background: #faf7f1;
+        }
+
+    .edit-btn, .delete-btn {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+    }
+
+    .edit-btn {
+        background: #e8d5a9;
+        color: #30251d;
+    }
+
+    .delete-btn {
+        background: #8e3b32;
+        color: white;
+    }
+
+    .message {
+        background: #fff0d1;
+        padding: 12px;
+        border-radius: 7px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="category-page">
+    <div class="category-container">
+
+        <div class="category-heading">
+            <h2>Manage Categories</h2>
+            <p>Organize and manage your LIA LUXE collections.</p>
+        </div>
+
+        @if (TempData["CategoryMessage"] != null)
+        {
+            <div class="message">
+                @TempData["CategoryMessage"]
+            </div>
+        }
+
+        <a asp-action="AddCategory" class="add-category">
+            + Add New Category
+        </a>
+
+        <div class="category-table-box">
+            <table class="category-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var category in Model)
+                    {
+                        <tr>
+                            <td>@category.Id</td>
+                            <td><strong>@category.Name</strong></td>
+                            <td>@category.Description</td>
+                            <td>
+                                <a asp-action="EditCategory"
+                                   asp-route-id="@category.Id"
+                                   class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <form asp-action="DeleteCategory"
+                                      asp-route-id="@category.Id"
+                                      method="post"
+                                      style="display:inline">
+                                    <button type="submit"
+                                            class="delete-btn">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>

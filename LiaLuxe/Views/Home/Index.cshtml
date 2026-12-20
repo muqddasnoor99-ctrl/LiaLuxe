@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "LIA LUXE | Fashion House";
+}
+
+<style>
+    .lia-home {
+        font-family: Georgia, serif;
+        color: #30251f;
+    }
+
+    .lia-hero {
+        min-height: 440px;
+        background: linear-gradient(90deg, rgba(35,25,20,.75), rgba(35,25,20,.12)),
+        url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        padding: 55px;
+        color: white;
+    }
+
+    .lia-hero h1 {
+        font-size: 58px;
+        letter-spacing: 5px;
+    }
+
+    .lia-hero p {
+        font-size: 19px;
+    }
+
+    .lia-btn {
+        display: inline-block;
+        background: #b99a68;
+        color: white;
+        padding: 13px 28px;
+        text-decoration: none;
+        margin-top: 15px;
+        letter-spacing: 2px;
+    }
+
+    .lia-section {
+        text-align: center;
+        padding: 45px 15px 20px;
+    }
+
+    .lia-section h2 {
+        letter-spacing: 4px;
+    }
+
+    .lia-products {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        padding: 20px;
+    }
+
+    .lia-card {
+        text-align: center;
+        background: #f8f5ef;
+        padding-bottom: 20px;
+    }
+
+    .lia-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .lia-card h3 {
+        margin-top: 18px;
+        letter-spacing: 2px;
+    }
+
+    .lia-footer {
+        background: #30251f;
+        color: white;
+        text-align: center;
+        padding: 28px;
+        margin-top: 35px;
+    }
+</style>
+
+<div class="lia-home">
+
+    <section class="lia-hero">
+        <div>
+            <p>WELCOME TO LIA LUXE</p>
+            <h1>STYLE YOUR<br />OWN STORY</h1>
+            <p>Discover elegance in every detail.</p>
+            <a href="#collections" class="lia-btn">EXPLORE COLLECTION</a>
+        </div>
+    </section>
+
+    <section class="lia-section" id="collections">
+        <h2>OUR COLLECTIONS</h2>
+        <p>Discover your favourite fashion style.</p>
+    </section>
+
+    <section class="lia-products" id="shop">
+
+        <div class="lia-card">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Women's clothing" />
+            <h3>CLOTHING</h3>
+            <p>Elegant fashion for every occasion.</p>
+        </div>
+
+        <div class="lia-card">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600" alt="Jewellery" />
+            <h3>JEWELLERY</h3>
+            <p>Beautiful details, timeless charm.</p>
+        </div>
+
+        <div class="lia-card">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600" alt="Fashion bags" />
+            <h3>BAGS</h3>
+            <p>Complete your look with elegance.</p>
+        </div>
+
+    </section>
+
+   <section class="lia-section" id="about">
+        <h2>THE LIA LUXE EXPERIENCE</h2>
+        <p>Fashion, elegance and confidence — all in one place.</p>
+    </section>
+
+    <footer class="lia-footer" id="contact">
+        <h2>LIA LUXE</h2>
+        <p>FASHION HOUSE</p>
+        <p>© 2026 LIA LUXE. All Rights Reserved.</p>
+    </footer>
+
+</div>

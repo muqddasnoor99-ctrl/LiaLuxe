@@ -1,0 +1,146 @@
+﻿@model LiaLuxe.Models.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+}
+
+<style>
+    .account-page {
+        min-height: 70vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 45px 15px;
+        background: #fffaf0;
+    }
+
+    .account-card {
+        width: 100%;
+        max-width: 460px;
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 8px 28px rgba(48,39,31,.12);
+    }
+
+        .account-card h1 {
+            color: #30271f;
+            text-align: center;
+        }
+
+        .account-card label {
+            display: block;
+            margin: 15px 0 6px;
+            color: #30271f;
+            font-weight: 600;
+        }
+
+        .account-card input:not([type="checkbox"]) {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c9b5;
+            border-radius: 8px;
+        }
+
+    .password-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+        .password-wrap input {
+            padding-right: 48px;
+        }
+
+        .password-wrap button {
+            position: absolute;
+            right: 5px;
+            width: auto;
+            margin: 0;
+            padding: 8px;
+            border: none;
+            background: transparent;
+            color: #30271f;
+            cursor: pointer;
+            font-size: 19px;
+        }
+
+    .account-card .submit-btn {
+        width: 100%;
+        margin-top: 22px;
+        padding: 13px;
+        border: 0;
+        border-radius: 25px;
+        background: #30271f;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .validation {
+        color: #b00020;
+    }
+
+    .account-card a {
+        color: #8a6a32;
+    }
+</style>
+
+<div class="account-page">
+    <div class="account-card">
+
+        <h1>Welcome Back</h1>
+        <p style="text-align:center;color:#75695e;">Login to LiaLuxe</p>
+
+        <form asp-controller="Account" asp-action="Login" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="validation"></div>
+
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="validation"></span>
+
+            <label asp-for="Password"></label>
+            <div class="password-wrap">
+                <input asp-for="Password" id="loginPassword" />
+                <button type="button" onclick="togglePassword('loginPassword', this)">👁️</button>
+            </div>
+            <span asp-validation-for="Password" class="validation"></span>
+
+            <label style="display:flex;align-items:center;gap:8px;">
+                <input asp-for="RememberMe" style="width:auto;" />
+                Remember Me
+            </label>
+
+            <button type="submit" class="submit-btn">Login</button>
+
+        </form>
+
+        <p style="text-align:center;margin-top:20px;">
+            Don't have an account?
+            <a asp-controller="Account" asp-action="Register">Create Account</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+    function togglePassword(id, button) {
+        const field = document.getElementById(id);
+
+        if (field.type === "password") {
+            field.type = "text";
+            button.innerHTML = "🙈";
+        } else {
+            field.type = "password";
+            button.innerHTML = "👁️";
+        }
+    }
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

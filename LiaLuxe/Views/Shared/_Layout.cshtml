@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LiaLuxe</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LiaLuxe.styles.css" asp-append-version="true" />
+
+    <style>
+            .lia-navbar {
+                background: #30271f;
+                padding: 18px 5%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 15px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .lia-brand {
+                color: #fffaf0;
+                font-size: 27px;
+                font-weight: bold;
+                text-decoration: none;
+                letter-spacing: 1px;
+            }
+
+                .lia-brand span {
+                    color: #e6c57e;
+                }
+
+            .lia-links {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+                flex-wrap: wrap;
+            }
+
+                .lia-links a {
+                    color: #fffaf0;
+                    text-decoration: none;
+                    font-size: 16px;
+                    font-weight: 500;
+                    transition: 0.3s;
+                }
+
+                    .lia-links a:hover {
+                        color: #e6c57e;
+                    }
+
+                .lia-links .lia-cart {
+                    background: #e6c57e;
+                    color: #30271f;
+                    padding: 9px 17px;
+                    border-radius: 25px;
+                }
+
+                    .lia-links .lia-cart:hover {
+                        background: #fffaf0;
+                        color: #30271f;
+                    }
+
+            .lia-auth-btn {
+                background: #e6c57e;
+                color: #30271f !important;
+                padding: 9px 17px;
+                border-radius: 25px;
+                border: none;
+                cursor: pointer;
+                font-size: 15px;
+                text-decoration: none;
+            }
+
+                .lia-auth-btn:hover {
+                    background: #fffaf0;
+                }
+
+            .lia-logout-form {
+                display: inline;
+                margin: 0;
+            }
+            
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+
+        .page-content {
+            flex: 1 0 auto;
+            width: 100%;
+        }
+
+        footer.footer {
+            position: static !important;
+            width: 100%;
+            margin-top: auto;
+            padding: 15px 0;
+            line-height: normal;
+            white-space: normal;
+            flex-shrink: 0;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <header>
+
+        <nav class="lia-navbar">
+            <a class="lia-brand" href="/">
+                LIA <span>LUXE</span>
+            </a>
+
+            <div class="lia-links">
+                <a href="/Home/Welcome">Home</a>
+                <a href="/Home/Products">Shop</a>
+                <a href="/Home/Collections">Collections</a>
+                <a asp-controller="Home" asp-action="About">About</a>
+                <a href="/Home/Contact">Contact</a>
+                <a href="/Home/Cart" class="lia-cart">Cart 🛍</a>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span style="color:#e6c57e;">
+                        Hi, @User.Identity.Name
+                        <a asp-controller="Account"
+                           asp-action="Profile"
+                           class="lia-auth-btn">My Profile</a>
+                           <a asp-controller="Home"
+   asp-action="MyOrders"
+   class="lia-auth-btn">My Orders</a>
+
+                           @if (User.IsInRole("Admin"))
+{
+    <a asp-controller="Admin"
+       asp-action="Products"
+       class="lia-auth-btn">Admin Panel</a>
+
+}
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-controller="Home"
+                                asp-action="AdminOrders"
+                                class="lia-auth-btn">Manage Orders</a>
+                                <a asp-controller="Admin"
+                                 asp-action="Categories"
+                                 class="lia-auth-btn">
+                                  Manage Categories
+                                   </a>
+                            }
+                    </span>
+                    <form asp-controller="Account" asp-action="Logout"
+                          method="post" class="lia-logout-form">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="lia-auth-btn">
+                            Logout
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login"
+                       class="lia-auth-btn">Login</a>
+
+                    <a asp-controller="Account" asp-action="Register"
+                       class="lia-auth-btn">Register</a>
+                }
+            </div>
+        </nav>
+
+    </header>
+
+    <div class="container page-content">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - LiaLuxe - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

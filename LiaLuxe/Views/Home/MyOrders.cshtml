@@ -1,0 +1,105 @@
+﻿@model IEnumerable<LiaLuxe.Models.Order>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>My Orders - LiaLuxe</title>
+
+    <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #fffaf5;
+                color: #333;
+            }
+
+            header {
+                background: #3b2525;
+                color: white;
+                padding: 25px;
+                text-align: center;
+            }
+
+            h1 {
+                color: #d9b36c;
+            }
+
+            .container {
+                max-width: 1000px;
+                margin: 30px auto;
+                padding: 20px;
+            }
+
+            .order {
+                background: white;
+                padding: 20px;
+                margin-bottom: 20px;
+                border-radius: 12px;
+                box-shadow: 0 3px 12px #00000018;
+            }
+
+            .status {
+                color: #98702f;
+                font-weight: bold;
+            }
+
+            .btn {
+                display: inline-block;
+                background: #3b2525;
+                color: white;
+                padding: 12px 22px;
+                text-decoration: none;
+                border-radius: 6px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>LiaLuxe</h1>
+        <p>My Orders</p>
+    </header>
+
+    <div class="container">
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var order in Model)
+            {
+                <div class="order">
+                    <h2>Order #@order.Id</h2>
+
+                    <p><b>Date:</b> @order.OrderDate</p>
+
+                    <p><b>Total:</b> PKR @order.TotalAmount</p>
+
+                    <p><b>Payment:</b> @order.PaymentMethod</p>
+
+                    <p>
+                        <b>Status:</b>
+                        <span class="status">@order.Status</span>
+                    </p>
+                </div>
+            }
+        }
+        else
+        {
+            <h2 style="text-align:center;">
+                You have not placed any orders yet.
+            </h2>
+        }
+
+        <div style="text-align:center; margin-top:30px;">
+            <a href="/Home/Products" class="btn">Continue Shopping</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

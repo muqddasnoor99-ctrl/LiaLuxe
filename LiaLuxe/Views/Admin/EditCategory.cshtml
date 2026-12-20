@@ -1,0 +1,122 @@
+﻿@model LiaLuxe.Models.Category
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<style>
+    .category-form-page {
+        background: #faf7f1;
+        min-height: 75vh;
+        padding: 50px 20px;
+    }
+
+    .category-form-card {
+        max-width: 650px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 22px rgba(0,0,0,.10);
+    }
+
+        .category-form-card h2 {
+            color: #30251d;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+    .form-subtitle {
+        color: #887966;
+        margin-bottom: 28px;
+    }
+
+    .category-form-card label {
+        display: block;
+        font-weight: bold;
+        color: #30251d;
+        margin-bottom: 8px;
+    }
+
+    .category-form-card input,
+    .category-form-card textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #d9c9ad;
+        border-radius: 7px;
+        margin-bottom: 20px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+        .category-form-card input:focus,
+        .category-form-card textarea:focus {
+            outline: none;
+            border-color: #c49b4b;
+            box-shadow: 0 0 5px #e8d5a9;
+        }
+
+    .gold-btn {
+        background: #d9b66f;
+        color: #30251d;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 7px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .gold-btn:hover {
+            background: #c49b4b;
+            color: #30251d;
+        }
+
+    .back-btn {
+        background: #30251d;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 7px;
+        text-decoration: none;
+        display: inline-block;
+        margin-left: 8px;
+    }
+</style>
+
+<div class="category-form-page">
+    <div class="category-form-card">
+
+        <h2>Edit Category</h2>
+        <p class="form-subtitle">
+            Update your LIA LUXE collection details.
+        </p>
+
+        <form asp-action="EditCategory" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <label asp-for="Name">Category Name</label>
+            <input asp-for="Name" />
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+
+            <label asp-for="Description">Description</label>
+            <textarea asp-for="Description"
+                      rows="4"></textarea>
+
+            <button type="submit" class="gold-btn">
+                Update Category
+            </button>
+
+            <a asp-action="Categories" class="back-btn">
+                Back
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

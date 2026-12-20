@@ -1,0 +1,194 @@
+﻿@{
+    Layout = null;
+    string name = ViewBag.Name ?? "LIA LUXE Product";
+    string price = Convert.ToString(ViewBag.Price ?? 0);
+    string image = ViewBag.Image ?? "/image/pic2.jpeg";
+    string description = ViewBag.Description ?? "Discover elegance in every detail.";
+    int id = ViewBag.Id ?? 0;
+    int stock = ViewBag.StockQuantity ?? 0;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@name - LIA LUXE</title>
+
+    <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #f8f5ef;
+                color: #333;
+            }
+
+            header {
+                background: white;
+                padding: 22px 7%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 30px;
+                font-weight: bold;
+                color: #bd9b58;
+            }
+
+            header a {
+                color: #333;
+                text-decoration: none;
+            }
+
+            .product {
+                max-width: 1000px;
+                margin: 60px auto;
+                padding: 35px;
+                background: white;
+                display: flex;
+                gap: 45px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+                .product img {
+                    width: 380px;
+                    max-width: 100%;
+                    height: 420px;
+                    object-fit: contain;
+                }
+
+            .details {
+                flex: 1;
+                min-width: 230px;
+            }
+
+            h1 {
+                color: #a88645;
+                font-size: 32px;
+            }
+
+            .price {
+                font-size: 25px;
+                font-weight: bold;
+                color: #a88645;
+            }
+
+            button {
+                background: #bd9b58;
+                color: white;
+                border: none;
+                padding: 15px 35px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+
+            .back {
+                display: inline-block;
+                margin-top: 20px;
+                color: #98763b;
+            }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">LIA LUXE</div>
+
+        <nav>
+            <a href="/Home/Welcome">Home</a>
+            <a href="/Home/Collections">Shop</a>
+            <a href="/Home/Contact">Contact</a>
+            <a href="/Home/Cart">🛍️ Cart (<span id="cartCount">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="product">
+
+        <img src="@image" alt="@name" />
+
+        <div class="details">
+            <h1>@name</h1>
+
+            <p>@description</p>
+
+            <p class="price">PKR @price</p>
+            @if (stock > 0)
+            {
+                <p style="color:green;font-weight:bold;">
+                    In Stock: @stock
+                </p>
+            }
+            else
+            {
+                <p style="color:red;font-weight:bold;">
+                    Out of Stock
+                </p>
+            }
+
+            @if (stock > 0)
+            {
+                <button id="addToCartBtn"
+                        data-id="@id"
+                        data-name="@name"
+                        data-price="@price"
+                        data-image="@image">
+                    Add to Cart
+                </button>
+            }
+            else
+            {
+                <button disabled style="background:gray;cursor:not-allowed;">
+                    Out of Stock
+                </button>
+            }
+
+            <br />
+
+            <a class="back" href="/Home/Collections">
+                ← Back to Collections
+            </a>
+        </div>
+
+    </div>
+    <script>
+            let cart = JSON.parse(localStorage.getItem("liaLuxeCart")) || [];
+
+            function updateCartCount() {
+                let total = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.getElementById("cartCount").innerText = total;
+            }
+            document.getElementById("addToCartBtn").addEventListener("click", function () {
+
+                let id = Number(this.dataset.id);
+                let name = this.dataset.name;
+                let price = Number(this.dataset.price);
+                let image = this.dataset.image;
+
+                let existing = cart.find(item => item.id === id);
+
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    cart.push({
+                        id: id,
+                        name: name,
+                        price: price,
+                        image: image,
+                        quantity: 1
+                    });
+                }
+
+                localStorage.setItem("liaLuxeCart", JSON.stringify(cart));
+                updateCartCount();
+
+                alert(name + " added to your cart!");
+            });
+
+            updateCartCount();
+    </script>
+
+</body>
+</html>

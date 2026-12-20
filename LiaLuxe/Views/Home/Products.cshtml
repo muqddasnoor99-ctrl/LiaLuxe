@@ -1,0 +1,184 @@
+﻿
+@model IEnumerable<LiaLuxe.Models.Product>
+
+@{
+    Layout = null;
+    string category = ViewBag.Category as string ?? "Products";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@category - LiaLuxe</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffaf5;
+            color: #333;
+        }
+
+        header {
+            background: #3b2525;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            color: #d9b36c;
+        }
+
+        .container {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000018;
+        }
+
+        .card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .price {
+            color: #98702f;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3b2525;
+            color: white;
+            padding: 11px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #98702f;
+        }
+
+        .back {
+            margin: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>LiaLuxe</h1>
+        <p>@category Collection</p>
+    </header>
+
+    <div class="container">
+
+        
+        <form asp-controller="Home" asp-action="Products" method="get"
+              style="display:flex;justify-content:center;gap:10px;margin:25px auto;max-width:750px;flex-wrap:wrap;">
+
+            <input type="text"
+                   name="search"
+                   value="@ViewBag.Search"
+                   placeholder="Search your favourite products..."
+                   style="flex:1;min-width:200px;padding:12px;border:1px solid #c9a66b;border-radius:25px;" />
+
+            <select name="sort"
+                    style="padding:12px;border:1px solid #c9a66b;border-radius:25px;">
+                <option value="">Default Sorting</option>
+                <option value="price_low">Price: Low to High</option>
+                <option value="price_high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+            <button type="submit"
+                    style="padding:12px 25px;background:#30271f;color:white;border:0;border-radius:25px;">
+                Apply
+            </button>
+        </form>
+
+
+
+        <div class="products">
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var product in Model)
+                {
+                    <div class="card">
+
+                        <img src="@product.ImageUrl" alt="@product.Name" />
+
+                        <h2>@product.Name</h2>
+
+                        <p>@product.Description</p>
+
+                        <p class="price">
+                            PKR @product.Price
+                        </p>
+                        @if (product.StockQuantity > 0)
+                        {
+                            <p style="color:green;font-weight:bold;">
+                                In Stock: @product.StockQuantity
+                            </p>
+                        }
+                        else
+                        {
+                            <p style="color:red;font-weight:bold;">
+                                Out of Stock
+                            </p>
+                        }
+
+                        <a class="btn"
+                           href="@Url.Action("ProductDetails", "Home", new
+                           {
+                               id = product.Id,
+                               name = product.Name,
+                               price = product.Price,
+                               image = product.ImageUrl,
+                               description = product.Description
+                           })">
+                            View Product
+                        </a>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <h2>No products available in this collection.</h2>
+            }
+
+        </div>
+
+        <div class="back">
+            <a class="btn" href="/Home/Collections">
+                Back to Collections
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

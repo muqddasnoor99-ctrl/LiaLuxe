@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "My Profile";
+    Layout = "_Layout";
+}
+
+<style>
+    .profile-page {
+        min-height: 70vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fffaf0;
+        padding: 50px 15px;
+    }
+
+    .profile-card {
+        background: white;
+        width: 100%;
+        max-width: 480px;
+        padding: 40px;
+        border-radius: 18px;
+        box-shadow: 0 8px 28px #30271f20;
+    }
+
+        .profile-card h1 {
+            text-align: center;
+            color: #a47c42;
+            margin-bottom: 25px;
+        }
+
+    .profile-info {
+        padding: 15px;
+        margin: 12px 0;
+        background: #fffaf0;
+        border-radius: 8px;
+    }
+
+        .profile-info strong {
+            display: block;
+            color: #a47c42;
+            margin-bottom: 6px;
+        }
+</style>
+
+<div class="profile-page">
+    <div class="profile-card">
+        <h1>My Profile</h1>
+
+        <div class="profile-info">
+            <strong>Full Name</strong>
+            @ViewBag.FullName
+        </div>
+
+        <div class="profile-info">
+            <strong>Email Address</strong>
+            @ViewBag.Email
+        </div>
+
+        <div style="text-align:center; margin-top:25px;">
+            <a href="/Account/EditProfile"
+               style="display:inline-block;
+                background:#3b2525;
+                color:white;
+                padding:13px 30px;
+                border-radius:8px;
+                text-decoration:none;">
+                Edit Profile
+            </a>
+        </div>
+
+    </div>
+</div>

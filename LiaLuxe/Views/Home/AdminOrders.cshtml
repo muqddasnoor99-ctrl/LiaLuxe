@@ -1,0 +1,249 @@
+﻿@model List<LiaLuxe.Models.Order>
+
+@{
+    ViewData["Title"] = "Admin Orders";
+    var orders = Model ?? new List<LiaLuxe.Models.Order>();
+    var totalSales = orders.Sum(o => o.TotalAmount);
+}
+
+<style>
+    .admin-page {
+        background: #f8f5ef;
+        min-height: 85vh;
+        padding: 40px 5%;
+        color: #30271f;
+        font-family: Arial, sans-serif;
+    }
+
+    .admin-header {
+        background: #30271f;
+        color: #fff;
+        padding: 30px;
+        border-radius: 14px;
+        margin-bottom: 25px;
+    }
+
+        .admin-header h1 {
+            color: #d6b36a;
+            margin: 0 0 10px;
+            font-size: 30px;
+        }
+
+        .admin-header p {
+            margin: 0;
+            color: #eee2cf;
+        }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 23px;
+        border-radius: 12px;
+        border: 1px solid #e8dfd0;
+        box-shadow: 0 3px 12px #00000008;
+    }
+
+        .stat-card p {
+            color: #81715e;
+            margin: 0 0 12px;
+        }
+
+        .stat-card h2 {
+            color: #a47b35;
+            margin: 0;
+            font-size: 27px;
+        }
+
+    .orders-box {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        border: 1px solid #e8dfd0;
+        overflow-x: auto;
+    }
+
+        .orders-box h2 {
+            margin-top: 0;
+            margin-bottom: 22px;
+            color: #30271f;
+        }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+        .orders-table th {
+            background: #30271f;
+            color: #e6c57e;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .orders-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee6da;
+            color: #51463a;
+        }
+
+        .orders-table tr:hover {
+            background: #fcf8ef;
+        }
+
+    .status {
+        display: inline-block;
+        background: #fff3d9;
+        color: #966b21;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .empty-orders {
+        text-align: center;
+        padding: 35px;
+        color: #887b6b;
+    }
+
+    @@media (max-width: 700px) {
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .admin-page {
+            padding: 20px 12px;
+        }
+    }
+    footer {
+    position: static !important;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.admin-page {
+    padding-bottom: 60px;
+}
+.status-select {
+    padding: 8px;
+    border: 1px solid #d6b36a;
+    border-radius: 6px;
+    background: #fffaf0;
+}
+
+.update-btn {
+    background: #30271f;
+    color: #e6c57e;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+</style>
+
+<div class="admin-page">
+
+    <div class="admin-header">
+        <h1>LiaLuxe Admin Dashboard</h1>
+        <p>Welcome to your online fashion store management panel.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Orders</p>
+            <h2>@orders.Count</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Sales</p>
+            <h2>PKR @totalSales.ToString("N2")</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Orders</p>
+            <h2>@orders.Count(o => o.Status == "Pending")</h2>
+        </div>
+
+    </div>
+
+    <div class="orders-box">
+
+        <h2>Customer Orders</h2>
+
+        @if (!orders.Any())
+        {
+            <div class="empty-orders">
+                No customer orders found.
+            </div>
+        }
+        else
+        {
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Products</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var order in orders)
+                    {
+                        <tr>
+                            <td>#@order.Id</td>
+                            <td>@order.CustomerName</td>
+                            <td>@order.Email</td>
+                            <td>@order.Phone</td>
+                            <td>
+                                @foreach (var item in order.OrderItems)
+                                {
+                                    <div>
+                                        @(item.Product?.Name ?? "Product")
+                                        × @item.Quantity
+                                    </div>
+                                }
+                            </td>
+                            <td>PKR @order.TotalAmount.ToString("N2")</td>
+
+<td>
+    <form asp-action="UpdateOrderStatus" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id" value="@order.Id" />
+
+        <select name="status" class="status-select">
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <button type="submit" class="update-btn">Update</button>
+    </form>
+</td>
+
+<td>@order.OrderDate.ToString("dd-MM-yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+
+    </div>
+
+</div>

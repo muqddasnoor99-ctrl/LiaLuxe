@@ -1,0 +1,102 @@
+
+html {
+    font-size: 14px;
+    min-height: 100%;
+    position: relative;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* LiaLuxe Stylish Navbar */
+
+.navbar {
+    background: #30271f !important;
+    padding: 18px 35px !important;
+}
+
+    .navbar .navbar-brand {
+        color: #e6c57e !important;
+        font-size: 27px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .navbar .nav-link {
+        color: #fffaf0 !important;
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0 10px;
+        transition: 0.3s ease;
+    }
+
+        .navbar .nav-link:hover {
+            color: #e6c57e !important;
+        }
+
+.navbar-toggler {
+    border: 1px solid #e6c57e !important;
+}
+
+.navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* LiaLuxe Main Content */
+
+body > .container {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+/* LiaLuxe Footer */
+
+.footer {
+    position: static !important;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: auto !important;
+    padding: 20px 0;
+    white-space: normal;
+    line-height: normal;
+    background: #30271f;
+    color: #fffaf0 !important;
+}
+
+    .footer a {
+        color: #e6c57e !important;
+        text-decoration: none;
+    }
+
+        .footer a:hover {
+            color: white !important;
+        }

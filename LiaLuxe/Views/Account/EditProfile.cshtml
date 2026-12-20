@@ -1,0 +1,111 @@
+﻿@{
+    Layout = null;
+    string fullName = ViewBag.FullName ?? "";
+    string email = ViewBag.Email ?? "";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Edit Profile - LiaLuxe</title>
+
+    <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #fffaf5;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+            }
+
+            .profile-box {
+                background: white;
+                width: 90%;
+                max-width: 450px;
+                padding: 35px;
+                border-radius: 15px;
+                box-shadow: 0 4px 18px #00000020;
+            }
+
+            h1 {
+                color: #3b2525;
+                text-align: center;
+            }
+
+            label {
+                display: block;
+                margin-top: 20px;
+                font-weight: bold;
+            }
+
+            input {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 13px;
+                margin-top: 8px;
+                border: 1px solid #c9a66b;
+                border-radius: 7px;
+            }
+
+            button {
+                width: 100%;
+                padding: 13px;
+                margin-top: 25px;
+                background: #3b2525;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                cursor: pointer;
+            }
+
+                button:hover {
+                    background: #98702f;
+                }
+
+            .back {
+                display: block;
+                text-align: center;
+                margin-top: 18px;
+                color: #98702f;
+                text-decoration: none;
+            }
+
+            .error {
+                color: red;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="profile-box">
+        <h1>Edit Profile</h1>
+
+        <form asp-controller="Account"
+              asp-action="EditProfile"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="error"></div>
+
+            <label>Full Name</label>
+            <input type="text"
+                   name="fullName"
+                   value="@fullName"
+                   required />
+
+            <label>Email Address</label>
+            <input type="email"
+                   value="@email"
+                   readonly />
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <a class="back" href="/Account/Profile">Back to Profile</a>
+    </div>
+</body>
+</html>

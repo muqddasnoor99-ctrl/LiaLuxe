@@ -1,0 +1,159 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Checkout - LIA LUXE</title>
+
+    <style>
+            body {
+                margin: 0;
+                font-family: Arial;
+                background: #f8f5ef;
+                color: #333;
+            }
+
+            header {
+                background: white;
+                padding: 22px 7%;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .logo {
+                color: #bd9b58;
+                font-size: 28px;
+                font-weight: bold;
+            }
+
+            a {
+                color: #98763b;
+                text-decoration: none;
+            }
+
+            .container {
+                max-width: 650px;
+                margin: 40px auto;
+                padding: 30px;
+                background: white;
+            }
+
+            h1 {
+                color: #a88645;
+            }
+
+            input, textarea {
+                width: 100%;
+                padding: 13px;
+                margin: 10px 0;
+                box-sizing: border-box;
+            }
+
+            button {
+                background: #bd9b58;
+                color: white;
+                border: none;
+                padding: 14px 30px;
+                cursor: pointer;
+            }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">LIA LUXE</div>
+        <a href="/Home/Cart">Back to Cart</a>
+    </header>
+
+    <div class="container">
+        <h1>Checkout</h1>
+        <p>Please enter your delivery details.</p>
+
+        <form id="checkoutForm">
+
+            <input type="text" id="customerName"
+                   placeholder="Full Name" required />
+
+            <input type="email" id="email"
+                   placeholder="Email Address" required />
+
+            <input type="tel" id="phone"
+                   placeholder="Phone Number" required />
+
+            <textarea id="address" rows="4"
+                      placeholder="Complete Delivery Address"
+                      required></textarea>
+
+            <h3>Payment Method</h3>
+
+            <label>
+                <input type="radio" name="payment"
+                       value="COD" checked />
+                Cash on Delivery
+            </label>
+
+            <br /><br />
+
+            <button type="submit">Place Order</button>
+
+        </form>
+    </div>
+    <script>
+            document.getElementById("checkoutForm").addEventListener("submit", async function (e) {
+
+                e.preventDefault();
+
+                let cart = JSON.parse(localStorage.getItem("liaLuxeCart")) || [];
+
+                if (cart.length === 0) {
+                    alert("Your cart is empty!");
+                    return;
+                }
+
+                let orderData = {
+                    customerName: document.getElementById("customerName").value,
+                    email: document.getElementById("email").value,
+                    phone: document.getElementById("phone").value,
+                    address: document.getElementById("address").value,
+                    paymentMethod: "Cash on Delivery",
+
+                    items: cart.map(item => ({
+                        id: item.id,
+                        quantity: item.quantity
+                    }))
+                };
+
+                try {
+                    let response = await fetch("/Home/PlaceOrder", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(orderData)
+                    });
+
+                    let result = await response.json();
+
+                    if (response.ok) {
+                        localStorage.removeItem("liaLuxeCart");
+
+                        alert("Order placed successfully! Order ID: " + result.orderId);
+
+                        window.location.href = "/Home/Welcome";
+                    }
+                    else {
+                        alert(result.message || "Order could not be placed.");
+                    }
+                }
+                catch (error) {
+                    alert("Something went wrong. Please try again.");
+                }
+            });
+    </script>
+
+</body>
+</html>
